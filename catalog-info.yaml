@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: "already11-ec2-prod-ec2"
+  description: EC2 instance t3.micro in ap-northeast-2
+  annotations:
+    github.com/project-slug: SAMJOYAP/already11-ec2-prod
+  labels:
+    type: ec2
+    region: ap-northeast-2
+    managed-by: terraform
+spec:
+  type: ec2-instance
+  owner: platform-team
+  lifecycle: production
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "already11-ec2-prod"
+  description: Terraform configuration for EC2 instance
+  annotations:
+    github.com/project-slug: SAMJOYAP/already11-ec2-prod
+    backstage.io/techdocs-ref: dir:.
+  labels:
+    infrastructure: terraform
+    cloud: aws
+    resource-type: ec2
+  links:
+    - url: https://github.com/SAMJOYAP/already11-ec2-prod.git
+      title: Repository
+      icon: github
+    - url: https://github.com/SAMJOYAP/already11-ec2-prod.git/actions
+      title: GitHub Actions
+      icon: github
+spec:
+  type: infrastructure
+  lifecycle: production
+  owner: platform-team
+  dependsOn:
+    - resource:default/already11-ec2-prod-ec2
